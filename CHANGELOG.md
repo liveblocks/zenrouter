@@ -4,6 +4,7 @@
   `json()`, `html()`, `binary()`, `ndjsonStream()`, `jsonArrayStream()`, or
   `HttpError`
 - Fix `abort()` only keeping the last `Set-Cookie` header
+- Fix package failing to load via `require()` in CommonJS projects
 
 ## [1.3.0] - 2026-09-25
 
