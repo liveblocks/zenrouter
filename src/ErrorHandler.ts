@@ -90,7 +90,7 @@ export class ErrorHandler {
       if (isGenericAbort(err)) {
         // Generic abort - convert to HttpError and run through normal error handling
         const status = err.status;
-        const headers = Object.fromEntries(err.headers.entries());
+        const headers = err.headers;
         try {
           err = new HttpError(status, undefined, headers);
           // Fall through to HttpError handling below

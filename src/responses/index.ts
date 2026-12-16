@@ -69,6 +69,18 @@ export function isGenericAbort(resp: Response): boolean {
 }
 
 /**
+ * Copies the given headers, and sets the Content-Type on the copy.
+ */
+function withContentType(
+  headers: HeadersInit | undefined,
+  contentType: string
+): Headers {
+  const result = new Headers(headers);
+  result.set("Content-Type", contentType);
+  return result;
+}
+
+/**
  * Returns an empty HTTP 204 response.
  */
 export function empty(): Response {
@@ -85,7 +97,7 @@ export function binary(
 ): Response {
   return new Response(value, {
     status,
-    headers: { ...headers, "Content-Type": "application/octet-stream" },
+    headers: withContentType(headers, "application/octet-stream"),
   });
 }
 
@@ -99,7 +111,7 @@ export function json(
 ): Response {
   return new Response(JSON.stringify(value), {
     status,
-    headers: { ...headers, "Content-Type": "application/json; charset=utf-8" },
+    headers: withContentType(headers, "application/json; charset=utf-8"),
   });
 }
 
@@ -113,7 +125,7 @@ export function html(
 ): Response {
   return new Response(content, {
     status,
-    headers: { ...headers, "Content-Type": "text/html; charset=utf-8" },
+    headers: withContentType(headers, "text/html; charset=utf-8"),
   });
 }
 
@@ -179,10 +191,7 @@ export function ndjsonStream(
   headers?: HeadersInit
 ): Response {
   const lines = imap(iterable, (value) => `${JSON.stringify(value)}\n`);
-  return textStream(lines, {
-    ...headers,
-    "Content-Type": "application/x-ndjson",
-  });
+  return textStream(lines, withContentType(headers, "application/x-ndjson"));
 }
 
 /**
@@ -203,10 +212,10 @@ export function jsonArrayStream(
     }
     yield "]\n";
   }
-  return textStream(chunks(), {
-    ...headers,
-    "Content-Type": "application/json; charset=utf-8",
-  });
+  return textStream(
+    chunks(),
+    withContentType(headers, "application/json; charset=utf-8")
+  );
 }
 
 export { HttpError, ValidationError };
