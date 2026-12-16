@@ -38,6 +38,9 @@ jobs:
             exit 1
           fi
 
+      - name: Ensure ESM and CJS builds both load
+        run: pnpm run test:dist
+
       - name: Typecheck
         run: pnpm exec tsc --noEmit
 
