@@ -39,7 +39,9 @@ jobs:
           fi
 
       - name: Ensure ESM and CJS builds both load
-        run: pnpm run test:dist
+        run: |
+          node -e 'require("@liveblocks/zenrouter")'
+          node --input-type=module -e 'import "@liveblocks/zenrouter"'
 
       - name: Typecheck
         run: pnpm exec tsc --noEmit
