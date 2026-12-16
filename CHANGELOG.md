@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- Fix custom headers getting dropped when passed as a `Headers` object to
+  `json()`, `html()`, `binary()`, `ndjsonStream()`, `jsonArrayStream()`, or
+  `HttpError`
+- Fix `abort()` only keeping the last `Set-Cookie` header
+
 ## [1.3.0] - 2026-09-25
 
 **Performance:**
