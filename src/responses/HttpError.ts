@@ -38,7 +38,7 @@ export class HttpError extends Error {
 
   // TODO Add support for "public reason" details?
   public readonly status: number;
-  public readonly headers?: HeadersInit;
+  public readonly headers: Headers;
 
   constructor(status: number, message?: string, headers?: HeadersInit) {
     if (typeof status !== "number" || status < 100 || status >= 600) {
@@ -63,7 +63,7 @@ export class HttpError extends Error {
     }
 
     this.status = status;
-    this.headers = headers;
+    this.headers = new Headers(headers);
   }
 }
 

@@ -68,6 +68,23 @@ describe("HttpError", () => {
     expect(err.status).toEqual(450);
     expect(err.message).toEqual("Custom");
   });
+
+  test("headers are always a Headers instance", () => {
+    const none = new HttpError(401);
+    expect(none.headers).toBeInstanceOf(Headers);
+    expect([...none.headers]).toEqual([]);
+
+    const fromObject = new HttpError(401, undefined, { "X-Custom": "value" });
+    expect(fromObject.headers).toBeInstanceOf(Headers);
+    expect(fromObject.headers.get("x-custom")).toBe("value");
+
+    const fromHeaders = new HttpError(
+      401,
+      undefined,
+      new Headers({ "X-Custom": "value" })
+    );
+    expect(fromHeaders.headers.get("x-custom")).toBe("value");
+  });
 });
 
 describe("ValidationError", () => {
