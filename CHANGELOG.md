@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-16
+
 - Fix custom headers getting dropped when passed as a `Headers` object to
   `json()`, `html()`, `binary()`, `ndjsonStream()`, `jsonArrayStream()`, or
   `HttpError`
